@@ -98,7 +98,7 @@ services:
 
   # Supabase Auth
   auth:
-    image: supabase/gotrue:v2.151.0
+    image: supabase/gotrue:v2.199.0
     container_name: uluntu-auth
     restart: unless-stopped
     environment:
