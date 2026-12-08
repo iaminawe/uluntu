@@ -203,7 +203,7 @@ services:
 
   # Supabase PostgREST
   rest:
-    image: postgrest/postgrest:v12.0.1
+    image: postgrest/postgrest:v12.2.12
     container_name: uluntu-rest
     restart: unless-stopped
     environment:
