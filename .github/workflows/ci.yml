@@ -39,7 +39,8 @@ jobs:
       - name: Make sure no server secret reached the client bundle
         run: |
           # Sourcemaps are skipped: they contain library doc comments that mention "service_role".
-          if grep -rlE --exclude='*.map' 'service_role|sb_secret_|sk-ant-|re_[A-Za-z0-9]{8}_' dist/; then
+          # sb_secret_ must be followed by key characters: supabase-js itself contains the bare prefix.
+          if grep -rlE --exclude='*.map' 'service_role|sb_secret_[A-Za-z0-9_-]{16,}|sk-ant-|re_[A-Za-z0-9]{8}_' dist/; then
             echo "::error::A server-side secret appears in dist/. Check for dynamic import.meta.env access or a secret with a VITE_ prefix."
             exit 1
           fi
