@@ -40,6 +40,11 @@
       "automerge": true
     },
     {
+      "description": "eslint-plugin-react-refresh 0.5 needs ESLint 9 or later, and uluntu is still on ESLint 8. Stay on 0.4 until ESLint moves to 9.",
+      "matchPackageNames": ["eslint-plugin-react-refresh"],
+      "allowedVersions": "<0.5.0"
+    },
+    {
       "description": "react-hook-form and redux-logger sit in devDependencies but ship in the app bundle, so they are runtime code: update them with the runtime group and merge by hand.",
       "matchManagers": ["npm"],
       "matchPackageNames": ["react-hook-form", "redux-logger"],
